@@ -63,10 +63,22 @@ Agents, subagents, routines, and browser automation sit around this flow. The pr
 
 Live channels and recent work:
 
-- YouTube: [youtube.com/@historynottaughtyt](https://www.youtube.com/@historynottaughtyt)
-- Website: [historynottaught.com](https://historynottaught.com)
+- Facebook Page: [History Not Taught on Facebook](https://www.facebook.com/profile.php?id=61595936894589)
 - Facebook Reels: [reel/2708523182930054](https://www.facebook.com/reel/2708523182930054), [reel/2221410621780025](https://www.facebook.com/reel/2221410621780025)
+- Website: [historynottaught.com](https://historynottaught.com)
+- YouTube: [youtube.com/@historynottaughtyt](https://www.youtube.com/@historynottaughtyt)
 - Intro video: [The History They Skipped](https://youtu.be/3ppJZpy6hYE)
+
+Facebook Page Insights, as of 3 December 2026:
+
+| Metric | Result |
+| --- | --- |
+| Followers | about 6,678 |
+| Views in last 28 days | about 519,533 (100% organic) |
+| Views from non-followers | 97.8% |
+| Top audience | United States 85.8% |
+
+Top Facebook videos in November 2026: USS Houston (~187K views), SS United States (~124K), Edmund Fitzgerald (~56.7K).
 
 YouTube Studio, 28 days ending 5 December 2026 (6–7 December had not landed in Studio yet):
 
