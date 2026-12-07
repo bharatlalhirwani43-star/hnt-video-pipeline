@@ -1,73 +1,147 @@
 # hnt-video-pipeline
 
-How my Grok Bot agents turn a history topic into a fact-checked, published video.
+**Grok Bot agents that turn a history topic into a fact-checked, published video for [History Not Taught](https://historynottaught.com).**
 
-This repository is a public overview of the workflow I use for [History Not Taught](https://historynottaught.com). It documents the stages, tools, and rules. The production pipeline itself is private.
+This repository is a public overview of the workflow I run with Grok / Grok Bot — agents, subagents, routines, and browser automation — from a story idea to YouTube, Facebook, and the History Not Taught website. The production source code stays private. What you see here is the architecture, live results, and sample frames from videos that have already been published.
 
-## Overview
+## What it does
 
-I write or pick a history topic. Grok Bot agents then research it, fact-check every claim, write a script, generate a synthetic voice track, edit the video with public-domain or Creative Commons archival photos, run a quality check, and publish it with an AI/synthetic-media label.
+A topic moves through one pipeline:
 
-A finished example is the [History Not Taught intro](https://youtu.be/3ppJZpy6hYE): real archival photos, sourced facts, and a disclosed synthetic voice. No AI-generated images.
+**story / topic → research + fact-check → script → TTS voice → visuals (public-domain archives + AI / Veo clips) → edit + captions → multi-platform upload**
 
-## Pipeline
+1. **Topic** — an under-told history story, often timed to a news hook.
+2. **Research and fact-check** — every claim is checked against reliable sources (archives, official records, and reputable reporting) before it enters the script.
+3. **Script** — a narration built only from sourced facts.
+4. **TTS voice** — a synthetic narration track, disclosed when the video is published.
+5. **Visuals** — public-domain and Creative Commons archival photographs and footage (U.S. National Archives, presidential libraries, official military media, Wikimedia Commons) mixed with AI-generated cinematic clips, including Veo / Flow. Recreations are labeled on screen as dramatizations, and archival stills carry on-screen credits.
+6. **Edit and captions** — picture, captions, loudness, and music are cut into a finished video. The same research supports both long-form videos and vertical reels / Shorts.
+7. **QA** — a final pass on facts, credits, AI labels, captions, and audio.
+8. **Upload** — YouTube, the History Not Taught Facebook Page, and a sourced article on [historynottaught.com](https://historynottaught.com).
+
+## How Grok Bot orchestrates it
+
+I run the pipeline with Grok Bot:
+
+- **Agents and subagents** — separate workers handle research, scripting, voice, archival image gathering, AI clip generation, and the final render, so those jobs do not block each other.
+- **Routines** — recurring publishing and channel-check work runs on a schedule.
+- **Browser automation** — a browser-capable worker generates cinematic shots in Flow and carries out site or social steps that only exist in a logged-in web UI.
+
+I stay in the loop for topic choice, fact-sensitive calls, and anything that goes live.
+
+## Architecture
 
 ```mermaid
 flowchart TD
-    A[Topic] --> B[Research and fact-check]
-    B --> C[Script]
-    C --> D[Synthetic voice]
-    D --> E[Archival photos]
-    E --> F[Edit, captions, and loudness]
-    F --> G[QA]
-    G --> H[Publish with AI label]
+    T[Topic / news hook] --> R[Research and fact-check]
+    R --> S[Script]
+    S --> V[TTS voice]
+    S --> A[Public-domain archives<br/>NARA, presidential libraries,<br/>official military media, Wikimedia]
+    S --> I[AI / Veo / Flow clips<br/>labeled as dramatizations]
+    V --> E[Edit, captions, loudness]
+    A --> E
+    I --> E
+    E --> Q[QA]
+    Q --> YT[YouTube]
+    Q --> FB[Facebook Reels / Page]
+    Q --> WEB[historynottaught.com]
 
-    E -.- I[Public domain or CC sources<br/>Wikimedia Commons, NARA<br/>Credits tracked]
+    subgraph Orchestration["Grok Bot orchestration"]
+        R
+        S
+        V
+        A
+        I
+        E
+        Q
+    end
 ```
 
-1. **Topic** — a history story worth telling, usually one that is lightly covered or often skipped.
-2. **Research and fact-check** — claims are checked against reliable sources before anything is written into the script.
-3. **Script** — a narration script based only on sourced facts.
-4. **Synthetic voice** — a generated narration track. This is always disclosed at publish time.
-5. **Archival photos** — public-domain or Creative Commons photographs, with credits tracked. No AI-generated images are used for history videos.
-6. **Edit, captions, and loudness** — picture, captions, and audio levels are assembled into a finished cut.
-7. **QA** — a final check that facts, credits, captions, and audio are in order.
-8. **Publish with AI label** — the video goes to YouTube, Facebook, and/or Instagram, with the required synthetic-media label.
+Agents, subagents, routines, and browser automation sit around this flow. The production code that wires them together is not in this repository.
 
-## Tools
+## Results
 
-- Grok Bot agents for research, fact-checking, scripting, and orchestration
-- Python for supporting tools around the edit
-- ffmpeg for video and audio processing
-- Wikimedia Commons and the U.S. National Archives (NARA) for archival stills
+Live channels and recent work:
 
-## Rules
+- YouTube: [youtube.com/@historynottaughtyt](https://www.youtube.com/@historynottaughtyt)
+- Website: [historynottaught.com](https://historynottaught.com)
+- Facebook Reels: [reel/2708523182930054](https://www.facebook.com/reel/2708523182930054), [reel/2221410621780025](https://www.facebook.com/reel/2221410621780025)
+- Intro video: [The History They Skipped](https://youtu.be/3ppJZpy6hYE)
 
-- No AI-generated images in history videos. Photographs come from public-domain or Creative Commons archival sources, and credits are tracked.
-- Every fact in the script is sourced.
-- Synthetic voice is disclosed when the video is published.
+YouTube Studio, 28 days ending 5 December 2026 (6–7 December had not landed in Studio yet):
 
-## Demo
-
-- Site: [historynottaught.com](https://historynottaught.com)
-- Intro video: [youtube.com/watch?v=3ppJZpy6hYE](https://youtu.be/3ppJZpy6hYE)
-- YouTube: [Bharat Hirwani Tech](https://www.youtube.com/@techwithbharathirwani)
-- X: [@bharattech43](https://x.com/bharattech43)
-
-## Screenshots
-
-History Not Taught homepage:
-
-![History Not Taught homepage](docs/historynottaught-homepage.png)
+| Metric | Result |
+| --- | --- |
+| Views | 23,843 |
+| Watch time | 370.7 hours |
+| Subscribers | 20 → 52 in a few weeks |
 
 History Not Taught YouTube channel:
 
 ![History Not Taught YouTube channel](docs/youtube-channel.png)
 
+History Not Taught homepage:
+
+![History Not Taught homepage](docs/historynottaught-homepage.png)
+
 Intro video thumbnail:
 
-![History Not Taught intro thumbnail](docs/intro-video-thumbnail.jpg)
+![The History They Skipped](docs/intro-video-thumbnail.jpg)
+
+Sample frames from published 9:16 reels (archival stills and footage, on-screen captions, source credits, and HNT end-card):
+
+<p align="center">
+  <img src="docs/frame-pearl-harbor-arizona.jpg" alt="Pearl Harbor reel frame: USS Arizona, 7 December 1941, National Archives" width="220">
+  <img src="docs/frame-pearl-harbor-second-wave.jpg" alt="Pearl Harbor reel frame: second wave, National Archives" width="220">
+  <img src="docs/frame-hormuz-f16.jpg" alt="Strait of Hormuz reel frame: F-16" width="220">
+  <img src="docs/frame-vincennes-tomcat.jpg" alt="Strait of Hormuz reel frame: F-14 Tomcat, U.S. Navy footage, 1988" width="220">
+</p>
+
+Short demo cut from the Pearl Harbor 85th-anniversary reel:
+
+![Demo clip from the Pearl Harbor 85th-anniversary reel](docs/demo-pearl-harbor.gif)
+
+## Tech stack
+
+- **Orchestration:** Grok / Grok Bot — agents, subagents, routines, and browser automation
+- **Edit and media:** Python and ffmpeg
+- **Voice:** text-to-speech narration, disclosed as synthetic
+- **Visuals:** public-domain and Creative Commons archives (NARA, presidential libraries, official military media, Wikimedia Commons); AI cinematic clips (Veo / Flow), labeled as dramatizations
+- **Publishing:** YouTube, Facebook, and the History Not Taught website
+
+## Repository layout
+
+```text
+.
+├── README.md          # This overview
+├── LICENSE            # MIT
+└── docs/              # Screenshots, reel frames, and a short demo GIF
+    ├── demo-pearl-harbor.gif
+    ├── frame-hormuz-f16.jpg
+    ├── frame-pearl-harbor-arizona.jpg
+    ├── frame-pearl-harbor-second-wave.jpg
+    ├── frame-vincennes-tomcat.jpg
+    ├── historynottaught-homepage.png
+    ├── intro-video-thumbnail.jpg
+    └── youtube-channel.png
+```
+
+This repository does not include production source code, credentials, or publishing keys.
+
+## Roadmap
+
+- More 15+ minute long-form videos, especially U.S. history and politics topics that already keep viewers watching
+- Vertical reels and Shorts cut from the same research, with a link back to the long-form video
+- Keep the research-to-publish loop tight so a timely history story can ship the same day as the news hook
+
+## Author
+
+**Bharat Lal Hirwani** — engineer in India. I built and run History Not Taught.
+
+- X: [@bharattech43](https://x.com/bharattech43)
+- YouTube: [@historynottaughtyt](https://www.youtube.com/@historynottaughtyt)
+- Site: [historynottaught.com](https://historynottaught.com)
 
 ## License
 
-The README and files in `docs/` in this repository are licensed under the MIT License. See [LICENSE](LICENSE). This repository does not include the production pipeline's source code.
+The documentation and media in this repository are licensed under the MIT License. See [LICENSE](LICENSE). This repository does not include the production pipeline's source code.
